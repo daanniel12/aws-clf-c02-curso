@@ -105,7 +105,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">Academia AWS CLF-C02</h1>
-          <p class="text-xs text-[var(--muted-foreground)] hidden sm:block truncate">Cloud Practitioner · Guia Oficial 2026</p>
+          <p class="text-xs text-[var(--muted-foreground)] hidden sm:block truncate">Cloud Practitioner · Guia Oficial CLF-C02 v1.2</p>
         </div>
       </div>
 
@@ -153,10 +153,10 @@
     // COURSE DATA: DOMAINS, MODULES, VIDEO SLIDES, CURATED VIDEOS, QUESTIONS
     // =========================================================================
     const DOMAINS = [
-      { id: 1, code: 'D1', name: 'Conceitos de Nuvem', en: 'Cloud Concepts', weight: 24, colorVar: '--chart-1', softClass: 'soft-chart-1' },
-      { id: 2, code: 'D2', name: 'Segurança e Conformidade', en: 'Security and Compliance', weight: 30, colorVar: '--chart-2', softClass: 'soft-chart-2' },
-      { id: 3, code: 'D3', name: 'Tecnologia e Serviços de Nuvem', en: 'Cloud Technology and Services', weight: 34, colorVar: '--chart-3', softClass: 'soft-chart-3' },
-      { id: 4, code: 'D4', name: 'Cobrança, Preços e Suporte', en: 'Billing, Pricing, and Support', weight: 12, colorVar: '--chart-4', softClass: 'soft-chart-4' }
+      { id: 1, code: 'D1', name: 'Conceitos da nuvem', en: 'Cloud Concepts · Tarefas 1.1–1.4', weight: 24, colorVar: '--chart-1', softClass: 'soft-chart-1' },
+      { id: 2, code: 'D2', name: 'Segurança e conformidade', en: 'Security and Compliance · Tarefas 2.1–2.4', weight: 30, colorVar: '--chart-2', softClass: 'soft-chart-2' },
+      { id: 3, code: 'D3', name: 'Tecnologia e serviços da nuvem', en: 'Cloud Technology and Services · Tarefas 3.1–3.8', weight: 34, colorVar: '--chart-3', softClass: 'soft-chart-3' },
+      { id: 4, code: 'D4', name: 'Cobrança, preços e suporte', en: 'Billing, Pricing, and Support · Tarefas 4.1–4.3', weight: 12, colorVar: '--chart-4', softClass: 'soft-chart-4' }
     ];
 
     const STUDY_PLAN_WEEKS = [
@@ -187,7 +187,7 @@
         tasks: [
           'Estude Infraestrutura Global (Regiões, AZs, Edge Locations), EC2, Lambda e VPC',
           'Compare S3 (7 classes), EBS vs EFS e Bancos de Dados (RDS, DynamoDB, Redshift)',
-          'Revise serviços de IA/ML (Bedrock, Rekognition, Polly) e Analytics (Athena, Glue)'
+          'Revise serviços de IA/ML (Amazon Q, SageMaker IA, Kendra, Lex, Rekognition, Polly), Analytics (Athena, Glue, OpenSearch) e Tarefa 3.8'
         ]
       },
       {
@@ -196,7 +196,7 @@
         modules: [8],
         tasks: [
           'Feche o Módulo 8 (Pricing Models, Cost Explorer vs Budgets vs Calculator e Support Plans)',
-          'Revise os 32 Flashcards e o Guia de Confusões Clássicas',
+          'Revise os 44 Flashcards, o Apêndice A (Dentro vs. Fora do Escopo) e o Guia de Confusões Clássicas',
           'Faça pelo menos 2 Simulados Completos atingindo >= 800/1000 antes da prova oficial'
         ]
       }
@@ -269,7 +269,9 @@
             <li><strong>Escalabilidade (Scalability):</strong> capacidade de aumentar recursos para suportar crescimento de demanda (vertical = máquina maior; horizontal = mais máquinas).</li>
             <li><strong>Alta Disponibilidade (High Availability):</strong> manter o sistema funcionando mesmo se um componente ou datacenter falhar (usando múltiplas Zonas de Disponibilidade).</li>
             <li><strong>Agilidade (Agility):</strong> reduzir o tempo de disponibilização de novos recursos de semanas para minutos, permitindo testar ideias com baixo custo de falha.</li>
-            <li><strong>BYOL vs. License Included:</strong> na AWS você pode trazer licenças que já possui (<em>Bring Your Own License</em>, como Windows/Oracle em Dedicated Hosts) ou pagar licenças já embutidas no preço por hora.</li>
+            <li><strong>BYOL vs. Licenças Incluídas (Tarefa 1.4):</strong> na AWS você pode trazer licenças que já possui (<em>Bring-Your-Own-License — BYOL</em>, usando Dedicated Hosts ou AWS License Manager) ou optar por licenças já incluídas na cobrança por hora.</li>
+            <li><strong>Dimensionamento correto (Right-sizing) e Automação:</strong> evite custos fixos ociosos escolhendo o tamanho exato dos recursos e usando automação (Auto Scaling, CloudFormation) para reduzir erro humano e desperdício.</li>
+            <li><strong>Regra da prova (Modelo de pontuação compensatória):</strong> você precisa de <strong>700/1000 no total</strong> (não exige nota mínima por domínio separado). Estão <strong>fora do escopo</strong> da prova: codificação, design de arquitetura em nuvem, solução de problemas, implementação e testes de carga/desempenho.</li>
           </ul>
         `,
         comparisonTable: {
@@ -278,7 +280,7 @@
           rows: [
             ['IaaS (Infraestrutura)', 'SO, patches, firewall, apps, dados', 'Hardware físico, rede física, virtualização', 'Amazon EC2, Amazon VPC, EBS'],
             ['PaaS (Plataforma)', 'Código da aplicação e dados', 'SO, runtime, servidores, patches, escala', 'AWS Elastic Beanstalk, Amazon RDS'],
-            ['SaaS (Software)', 'Apenas uso e dados do usuário', 'Tudo, da infraestrutura até o aplicativo', 'Amazon WorkMail, AWS Marketplace SaaS']
+            ['SaaS (Software)', 'Apenas uso e dados do usuário', 'Tudo, da infraestrutura até o aplicativo', 'Amazon Connect, Amazon WorkSpaces, AWS Marketplace SaaS']
           ]
         },
         traps: [
@@ -423,8 +425,18 @@
             <li><strong>Otimização de Custos (Cost Optimization):</strong> adotar modelo de consumo, medir eficiência, analisar gastos, usar serviços gerenciados para reduzir TCO.</li>
             <li><strong>Sustentabilidade (Sustainability):</strong> maximizar utilização de recursos, usar regiões com energia mais limpa, minimizar hardware necessário.</li>
           </ul>
-          <h3>AWS CAF — 6 Perspectivas</h3>
-          <p>Pense no AWS CAF como um mapa para evitar que a empresa migre servidores mas esqueça de treinar pessoas ou controlar gastos. As 3 perspectivas de <strong>Negócio</strong> são <em>Business, People e Governance</em>; as 3 <strong>Técnicas</strong> são <em>Platform, Security e Operations</em>.</p>
+          <h3>AWS CAF — 6 Perspectivas e Resultados de Negócio (Tarefa 1.3)</h3>
+          <p>O <strong>AWS Cloud Adoption Framework (AWS CAF)</strong> organiza a transformação digital em 3 perspectivas de <strong>Negócio</strong> (<em>Business, People e Governance</em>) e 3 <strong>Técnicas</strong> (<em>Platform, Security e Operations</em>). Segundo o guia oficial CLF-C02 v1.2, o AWS CAF impulsiona 4 resultados principais: <strong>redução do risco comercial</strong>, <strong>melhoria do desempenho em ESG (ambiental, social e de governança)</strong>, <strong>aumento da receita</strong> e <strong>aumento da eficiência operacional</strong>.</p>
+          <h3>Ferramentas Oficiais de Migração e Transferência (Apêndice A)</h3>
+          <ul>
+            <li><strong>AWS Application Discovery Service:</strong> descobre e mapeia servidores on-premises e dependências antes da migração.</li>
+            <li><strong>Migration Evaluator:</strong> cria o caso de negócios (TCO) comparando custos on-premises vs. AWS antes de migrar.</li>
+            <li><strong>AWS Migration Hub:</strong> painel central para acompanhar o progresso de todas as migrações em um único lugar.</li>
+            <li><strong>AWS Application Migration Service (MGN):</strong> migração lift-and-shift (Rehost) automatizada de servidores físicos/virtuais para a AWS.</li>
+            <li><strong>AWS DMS &amp; AWS SCT:</strong> replicação/migração de bancos de dados com mínimo downtime (DMS) e conversão de esquemas entre engines diferentes (SCT).</li>
+            <li><strong>Família AWS Snow (Snowcone, Snowball Edge):</strong> dispositivos físicos para transferir terabytes/petabytes offline e computação de borda.</li>
+            <li><strong>AWS Well-Architected Tool:</strong> serviço gratuito no console para revisar suas workloads frente aos 6 pilares do Well-Architected Framework.</li>
+          </ul>
         `,
         comparisonTable: {
           title: 'Resumo Rápido dos 7 Rs de Migração',
@@ -547,8 +559,17 @@
             <li><strong>Rotação de credenciais e Política de Senhas:</strong> configure requisitos mínimos de senha e gire chaves periodicamente.</li>
             <li><strong>IAM Access Analyzer:</strong> identifica recursos compartilhados externamente por engano (ex.: bucket S3 aberto para outra conta).</li>
           </ul>
-          <h3>AWS Organizations e Unidades Organizacionais (OUs)</h3>
-          <p>Empresas raramente usam apenas uma conta AWS. Elas separam contas (ex.: Produção, Desenvolvimento, Segurança) dentro do <strong>AWS Organizations</strong>. Isso oferece dois grandes benefícios cobrados no exame: <strong>Faturamento Consolidado</strong> (descontos por volume somado) e <strong>SCPs (Service Control Policies)</strong> que bloqueiam ações em contas inteiras — mesmo para administradores da conta-membro!</p>
+          <h3>AWS Organizations, Identidade Federada e Governança Multi-Conta (Tarefa 2.3)</h3>
+          <p>Empresas separam contas (Produção, Desenvolvimento, Segurança) no <strong>AWS Organizations</strong> para obter <strong>Cobrança Consolidada</strong> e aplicar <strong>SCPs (Service Control Policies)</strong>. Para acesso centralizado, o <strong>Centro de Identidade do AWS IAM (AWS Single Sign-On)</strong> permite login único (SSO) federado e <strong>perfis do IAM entre contas</strong> (IAM Roles) concedem acesso temporário sem chaves fixas. Para armazenar credenciais com segurança, use <strong>AWS Secrets Manager</strong> ou <strong>AWS Systems Manager Parameter Store</strong>.</p>
+          <h3>Mais Serviços de Identidade e Governança no Escopo (Apêndice A)</h3>
+          <ul>
+            <li><strong>Amazon Cognito:</strong> autenticação, cadastro e controle de acesso para <em>usuários finais</em> de aplicativos web e mobile (login social, OAuth/OIDC).</li>
+            <li><strong>AWS Directory Service:</strong> executa e integra Microsoft Active Directory gerenciado na nuvem AWS.</li>
+            <li><strong>AWS Resource Access Manager (AWS RAM):</strong> compartilha recursos AWS (sub-redes, Transit Gateways, licenças) com segurança entre contas da organização.</li>
+            <li><strong>AWS Control Tower:</strong> configura e governa rapidamente um ambiente multi-conta seguro (<em>Landing Zone</em>) com guardrails prontos sobre o Organizations.</li>
+            <li><strong>AWS Service Catalog:</strong> catálogo corporativo de produtos/templates de TI pré-aprovados para autoatendimento em conformidade.</li>
+            <li><strong>AWS License Manager:</strong> gerencia, rastreia e evita violações de licenças de software (como Windows, SQL Server e Oracle — BYOL) na AWS e on-premises.</li>
+          </ul>
         `,
         comparisonTable: {
           title: 'Quem faz o quê? Modelo de Responsabilidade Compartilhada',
@@ -690,6 +711,14 @@
             <li><strong>Investigar quem excluiu um servidor ontem às 14h:</strong> AWS CloudTrail.</li>
             <li><strong>Verificar histórico de mudanças de configuração de um Security Group:</strong> AWS Config.</li>
             <li><strong>Guardar e girar senhas de banco de dados automaticamente:</strong> AWS Secrets Manager.</li>
+            <li><strong>Coletar evidências contínuas para auditorias de conformidade:</strong> <strong>AWS Audit Manager</strong> (automatiza avaliação de controles regulatórios).</li>
+            <li><strong>Investigar a causa raiz de incidentes de segurança:</strong> <strong>Amazon Detective</strong> (analisa grafos de logs do CloudTrail, VPC Flow Logs e achados do GuardDuty).</li>
+          </ul>
+          <h3>Recursos Oficiais de Segurança da AWS (Tarefa 2.4)</h3>
+          <ul>
+            <li><strong>Onde encontrar informações e guias de segurança:</strong> <strong>AWS Security Center</strong>, <strong>AWS Knowledge Center</strong> e <strong>Blog de segurança da AWS</strong>.</li>
+            <li><strong>Produtos de segurança de terceiros:</strong> firewalls, SIEMs e soluções de parceiros podem ser contratados direto no <strong>AWS Marketplace</strong>.</li>
+            <li><strong>Identificar falhas de segurança proativamente:</strong> o <strong>AWS Trusted Advisor</strong> alerta sobre buckets S3 públicos, portas abertas em Security Groups e falta de MFA no usuário-raiz.</li>
           </ul>
         `,
         comparisonTable: {
@@ -764,7 +793,7 @@
               'Região (Region): área geográfica física (ex.: sa-east-1 São Paulo, us-east-1 Virgínia). Escolha considerando: 1) Conformidade/leis locais, 2) Latência aos usuários, 3) Serviços disponíveis, 4) Preço.',
               'Zona de Disponibilidade (AZ): 1 ou mais datacenters isolados com energia e rede próprias dentro de uma Região. Use >= 2 AZs para Alta Disponibilidade!',
               'Edge Locations (Pontos de Presença): entregam conteúdo em cache (Amazon CloudFront) bem perto do usuário final.',
-              'Extensões: AWS Local Zones (ultra baixa latência em cidades), AWS Wavelength (5G), AWS Outposts (rack físico da AWS dentro do seu datacenter!).'
+              'Extensão on-premises: AWS Outposts (rack de hardware físico gerenciado pela AWS instalado dentro do datacenter do cliente para latência ultrabaixa e processamento local!).'
             ],
             examTip: 'Viu "executar infraestrutura física da AWS dentro do datacenter local do cliente"? Resposta certa: AWS Outposts!',
             narration: 'Bem-vindo ao Domínio 3, o maior da prova, com 34% da nota. Começamos pela Infraestrutura Global. Uma Região AWS é uma localização geográfica, como São Paulo. Dentro de cada região existem múltiplas Zonas de Disponibilidade, ou AZs, que são datacenters fisicamente isolados para evitar que uma queda de energia derrube sua aplicação. Já as Edge Locations ficam espalhadas pelo planeta inteiro para acelerar a entrega de conteúdo via CloudFront. E quando o cliente precisa de um rack físico da AWS dentro do próprio prédio, usa o AWS Outposts.'
@@ -815,8 +844,27 @@
             <li><strong>Infraestrutura como Código (IaC):</strong> <strong>AWS CloudFormation</strong> (templates YAML/JSON) e <strong>AWS CDK</strong> (código em linguagens reais) para criar ambientes repetíveis sem erros manuais.</li>
             <li><strong>AWS Elastic Beanstalk:</strong> serviço PaaS onde você só envia o código da aplicação e a AWS provisiona EC2, Load Balancer e Auto Scaling automaticamente.</li>
           </ul>
-          <h3>Como escolher a Região AWS certa?</h3>
-          <p>A AWS sempre testa 4 fatores na escolha de uma Região: <strong>Conformidade/Soberania de dados</strong> (ex.: LGPD ou regra governamental exigindo dados no Brasil), <strong>Proximidade dos clientes</strong> (menor latência), <strong>Disponibilidade de serviços</strong> e <strong>Preços</strong> (variam entre regiões).</p>
+          <h3>Como escolher a Região AWS certa e quando usar Múltiplas Regiões (Tarefa 3.2)</h3>
+          <p>Os 4 critérios clássicos são: <strong>Soberania/Conformidade de dados</strong>, <strong>Baixa latência para usuários finais</strong>, <strong>Disponibilidade de serviços</strong> e <strong>Preços</strong>. Usar <strong>múltiplas Regiões</strong> atende recuperação de desastres (DR), continuidade de negócios, baixa latência global e soberania de dados. Lembre-se: <strong>Zonas de Disponibilidade (AZs)</strong> não compartilham pontos únicos de falha.</p>
+          <h3>Formas de Acessar e Provisionar na AWS (Tarefa 3.1)</h3>
+          <ul>
+            <li><strong>Console de Gerenciamento da AWS:</strong> interface web gráfica (ideal para tarefas pontuais e aprendizado).</li>
+            <li><strong>Acesso Programático (AWS CLI, AWS SDKs e APIs):</strong> automação por linha de comando ou integrada ao código da aplicação.</li>
+            <li><strong>Infraestrutura como Código (IaC — AWS CloudFormation):</strong> processos repetíveis e versionados para recriar ambientes idênticos sem erro manual.</li>
+          </ul>
+          <h3>Mais Serviços de Computação, Contêineres e Redes no Escopo (Apêndice A)</h3>
+          <ul>
+            <li><strong>AWS Elastic Beanstalk:</strong> PaaS que provisiona e gerencia infraestrutura automaticamente — você só sobe o código da aplicação.</li>
+            <li><strong>Amazon Lightsail:</strong> servidores virtuais pré-configurados com preço mensal previsível (ideal para projetos simples e sites).</li>
+            <li><strong>AWS Batch:</strong> executa milhares de jobs de processamento em lote (<em>batch</em>) dimensionando computação automaticamente.</li>
+            <li><strong>Amazon ECR (Elastic Container Registry):</strong> repositório gerenciado para armazenar imagens Docker usadas no ECS e EKS.</li>
+            <li><strong>AWS PrivateLink:</strong> conecta VPCs e serviços da AWS de forma privada sem expor o tráfego à internet pública.</li>
+            <li><strong>AWS Transit Gateway:</strong> hub central de rede para conectar dezenas/centenas de VPCs e redes on-premises em topologia estrela.</li>
+            <li><strong>AWS Client VPN vs. AWS Site-to-Site VPN:</strong> <em>Client VPN</em> conecta usuários remotos individuais (notebooks) à VPC; <em>Site-to-Site VPN</em> conecta o escritório inteiro (rede on-premises) à VPC.</li>
+            <li><strong>AWS Global Accelerator:</strong> melhora disponibilidade e performance de apps globais roteando tráfego pela rede privada global da AWS com IPs estáticos Anycast.</li>
+            <li><strong>Amazon API Gateway:</strong> cria, publica, protege e escala APIs REST/HTTP/WebSocket (porta de entrada clássica para AWS Lambda).</li>
+            <li><strong>AWS Compute Optimizer &amp; Service Quotas:</strong> o Compute Optimizer usa ML para recomendar <em>right-sizing</em> de EC2/EBS/Lambda; o Service Quotas visualiza e solicita aumento de limites da conta.</li>
+          </ul>
         `,
         comparisonTable: {
           title: 'Comparativo Clássico: Security Groups vs. Network ACLs (NACLs)',
@@ -940,6 +988,16 @@
           <ul>
             <li><strong>OLTP (Transações do dia a dia — pedidos, logins, cadastros):</strong> Amazon RDS, Amazon Aurora, Amazon DynamoDB.</li>
             <li><strong>OLAP (Análises históricas, relatórios de vendas, Business Intelligence):</strong> Amazon Redshift.</li>
+            <li><strong>Banco de Documentos (JSON, compatível com MongoDB):</strong> <strong>Amazon DocumentDB</strong>.</li>
+            <li><strong>Banco de Grafos (redes sociais, detecção de fraudes, recomendações):</strong> <strong>Amazon Neptune</strong>.</li>
+            <li><strong>Banco no EC2 vs. Banco Gerenciado (Tarefa 3.4):</strong> use banco auto-hospedado no EC2 apenas se precisar controle total do SO/engine; para reduzir esforço operacional (backups, patches, Multi-AZ), prefira <strong>RDS/Aurora/DynamoDB</strong>.</li>
+          </ul>
+          <h3>Armazenamento, Backup e Recuperação de Desastres (Tarefa 3.6 &amp; Apêndice A)</h3>
+          <ul>
+            <li><strong>Amazon FSx:</strong> sistemas de arquivos totalmente gerenciados (como FSx for Windows File Server / NetApp ONTAP). <em>Atenção ao guia v1.2:</em> <strong>Amazon FSx para Lustre</strong> está explicitamente <strong>fora do escopo</strong> do exame.</li>
+            <li><strong>Políticas de Ciclo de Vida do S3 (Lifecycle Policies):</strong> movem objetos automaticamente para classes mais baratas (ex.: Standard → Standard-IA → Glacier) ou expiram arquivos antigos.</li>
+            <li><strong>AWS Backup:</strong> centraliza e automatiza políticas de backup entre EBS, RDS, DynamoDB, EFS, FSx e Storage Gateway.</li>
+            <li><strong>AWS Elastic Disaster Recovery (AWS DRS):</strong> recuperação rápida e contínua de servidores on-premises ou em nuvem para a AWS com RPO/RTO mínimos.</li>
           </ul>
         `,
         comparisonTable: {
@@ -999,7 +1057,7 @@
         id: 7,
         domainId: 3,
         title: 'IA/ML, Analytics, Integração e Monitoramento',
-        subtitle: 'Conheça os serviços de Inteligência Artificial (Bedrock, SageMaker, Rekognition...), Analytics (Athena, Glue, QuickSight), Filas (SQS, SNS) e CloudWatch.',
+        subtitle: 'Domine IA/ML do guia v1.2 (Amazon Q, SageMaker IA, Kendra, Lex, Rekognition...), Analytics (Athena, Glue, OpenSearch), Integração (SQS, SNS, EventBridge) e Tarefa 3.8 (WorkSpaces, AppStream, Amplify, AppSync, IoT Core).',
         duration: '30 min',
         taskStatements: 'Task Statements 3.7 e 3.8',
         diagram: 'ai-integration',
@@ -1008,12 +1066,12 @@
             title: 'Inteligência Artificial & Machine Learning na AWS',
             diagram: 'ai-integration',
             bullets: [
-              'Amazon Bedrock: criar aplicações de IA GENERATIVA usando modelos fundacionais (LLMs) via API, sem gerenciar servidores.',
-              'Amazon SageMaker: plataforma completa para cientistas de dados construírem, treinarem e implantarem modelos próprios de ML.',
+              'Amazon Q: assistente de IA generativa da AWS para empresas e desenvolvedores (responde perguntas sobre dados corporativos e ajuda no código).',
+              'Amazon SageMaker IA: plataforma completa para construir, treinar e implantar modelos próprios de Machine Learning em escala.',
               'Serviços de IA prontos: Rekognition (imagens/vídeos/rostos), Polly (texto → voz realista), Transcribe (áudio → texto), Translate (tradução), Comprehend (análise de sentimento/NLP), Lex (chatbots), Kendra (busca inteligente em documentos).'
             ],
             examTip: 'Decore os pares: Polly = Fala (Texto→Voz); Transcribe = Transcreve (Voz→Texto); Comprehend = Compreende sentimentos no texto; Rekognition = Reconhece imagens!',
-            narration: 'A AWS ampliou bastante a cobrança de Inteligência Artificial na prova CLF-C02. Guarde o papel de cada serviço: Amazon Bedrock serve para IA Generativa com modelos prontos via API; Amazon SageMaker é para criar e treinar modelos próprios de Machine Learning. Já os serviços prontos têm nomes bem intuitivos: Rekognition analisa imagens e vídeos; Polly transforma texto em voz; Transcribe transforma áudio em texto; Comprehend detecta sentimentos em textos; Lex cria chatbots; e Translate traduz idiomas.'
+            narration: 'No Domínio 3, a AWS cobra os dez serviços de Inteligência Artificial e Machine Learning listados no guia oficial CLF-C02 versão 1.2. Guarde o papel de cada um: Amazon Q é o assistente de IA generativa para empresas e desenvolvedores; Amazon SageMaker IA serve para construir, treinar e implantar modelos próprios de Machine Learning. Já os serviços gerenciados prontos incluem Amazon Kendra para busca inteligente em documentos, Amazon Lex para chatbots, Rekognition para imagens e vídeos, Polly para transformar texto em voz, Transcribe para áudio em texto, Comprehend para análise de sentimentos, Textract para extrair dados de PDFs e Translate para tradução.'
           },
           {
             title: 'Analytics e Big Data na AWS',
@@ -1046,25 +1104,34 @@
             bullets: [
               'Amazon CloudWatch: monitora MÉTRICAS (CPU, memória, disco), coleta logs e dispara ALARMES automáticos (ex.: acionar Auto Scaling).',
               'AWS X-Ray: rastreia requisições ponta a ponta em microsserviços para achar gargalos de performance.',
-              'CI/CD na AWS: CodeBuild (compila/testa), CodeDeploy (implanta automaticamente), CodePipeline (orquestra todo o fluxo de entrega contínua).',
-              'Produtividade & Front-end: AWS Amplify (apps web/mobile rápido), Amazon API Gateway (gerencia APIs REST/HTTP), Amazon SES (envio de e-mails), Amazon Connect (central de atendimento/call center na nuvem), AWS Systems Manager (gerencia frota de instâncias).'
+              'Ferramentas de Dev (no escopo v1.2): AWS CLI, AWS CodeBuild (compila e testa), AWS CodePipeline (orquestra CI/CD) e AWS X-Ray (rastreia microsserviços). Atenção: CodeDeploy está fora do escopo!',
+              'Tarefa 3.8 — Usuário Final, Frontend & IoT: Amazon WorkSpaces (desktops virtuais), Amazon AppStream 2.0 (streaming de apps), WorkSpaces Secure Browser, AWS Amplify, AWS AppSync (APIs GraphQL), AWS IoT Core, Amazon Connect e Amazon SES.'
             ],
-            examTip: 'CloudWatch = Performance/Métricas/Alarmes ("quanto de CPU?"). CloudTrail = Auditoria ("quem desligou a instância?").',
-            narration: 'Por fim, lembre-se dos serviços de operação e produtividade. O Amazon CloudWatch monitora métricas como uso de CPU e dispara alarmes. O AWS X-Ray ajuda a depurar gargalos em microsserviços. Para entrega contínua de software, temos CodeBuild, CodeDeploy e CodePipeline. E fique atento a três nomes frequentes na prova: Amazon Connect para call center na nuvem, Amazon SES para envio de e-mails transacionais e AWS Amplify para publicar apps web e mobile rapidamente.'
+            examTip: 'CloudWatch = Métricas/Alarmes; CloudTrail = Auditoria; WorkSpaces = Desktop virtual completo; AppStream 2.0 = Streaming de aplicativos; IoT Core = Dispositivos conectados.',
+            narration: 'Fechando o Domínio 3, domine os serviços da Tarefa 3.8 do guia oficial. O Amazon CloudWatch monitora métricas e dispara alarmes, enquanto o AWS X-Ray rastreia gargalos em microsserviços. Em ferramentas do desenvolvedor no escopo, foque em AWS CLI, CodeBuild e CodePipeline. Para computação de usuário final, temos Amazon WorkSpaces para desktops virtuais, Amazon AppStream 2.0 para streaming de aplicativos e WorkSpaces Secure Browser. Em frontend web e mobile, lembre de AWS Amplify e AWS AppSync. E para fechar: AWS IoT Core conecta dispositivos inteligentes, Amazon Connect cria call centers na nuvem e Amazon SES envia e-mails em escala.'
           }
         ],
         studyHtml: `
-          <h3>Mapa de Serviços de IA/ML (Sempre cai 2 a 4 questões!)</h3>
+          <h3>Os 10 Serviços Oficiais de IA/ML (Tarefa 3.7 · Apêndice A v1.2)</h3>
           <ul>
-            <li><strong>Amazon Bedrock:</strong> IA Generativa (acesso a Foundation Models via API).</li>
-            <li><strong>Amazon SageMaker:</strong> criar, treinar e publicar modelos customizados de Machine Learning.</li>
+            <li><strong>Amazon Q:</strong> assistente de IA generativa para produtividade corporativa e desenvolvimento na AWS.</li>
+            <li><strong>Amazon SageMaker IA:</strong> construir, treinar e implantar modelos próprios de Machine Learning.</li>
             <li><strong>Amazon Rekognition:</strong> detectar objetos, cenas, textos e rostos em imagens e vídeos.</li>
-            <li><strong>Amazon Polly:</strong> converter texto escrito em fala realista (Text-to-Speech).</li>
-            <li><strong>Amazon Transcribe:</strong> converter áudio/fala em texto (Speech-to-Text), útil para legendas e gravações de call center.</li>
-            <li><strong>Amazon Comprehend:</strong> Processamento de Linguagem Natural (NLP) para descobrir sentimento (positivo/negativo) e tópicos em textos.</li>
+            <li><strong>Amazon Polly:</strong> converter texto escrito em fala natural (Text-to-Speech).</li>
+            <li><strong>Amazon Transcribe:</strong> converter áudio/fala em texto (Speech-to-Text), útil para legendas e call centers.</li>
+            <li><strong>Amazon Comprehend:</strong> Processamento de Linguagem Natural (NLP) para detectar sentimentos e entidades em textos.</li>
             <li><strong>Amazon Lex:</strong> criar chatbots conversacionais por voz e texto (mesma tecnologia da Alexa).</li>
-            <li><strong>Amazon Textract:</strong> extrair texto e tabelas de documentos digitalizados/PDFs (OCR inteligente).</li>
-            <li><strong>Amazon Kendra:</strong> busca empresarial inteligente com ML em documentos internos.</li>
+            <li><strong>Amazon Textract:</strong> extrair texto, formulários e tabelas de documentos digitalizados/PDFs (OCR inteligente).</li>
+            <li><strong>Amazon Kendra:</strong> busca empresarial inteligente com ML em repositórios internos de documentos.</li>
+            <li><strong>Amazon Translate:</strong> tradução automática neural de textos entre idiomas em tempo real ou lote.</li>
+          </ul>
+          <h3>Analytics &amp; Outras Categorias no Escopo (Tarefas 3.7 e 3.8)</h3>
+          <ul>
+            <li><strong>Amazon OpenSearch Service:</strong> busca operacional, análise de logs em tempo real e visualização de grandes volumes de texto (junto de Athena, EMR, Glue, Kinesis, QuickSight e Redshift).</li>
+            <li><strong>Computação para Usuário Final:</strong> <strong>Amazon WorkSpaces</strong> (desktops virtuais Windows/Linux persistentes), <strong>Amazon AppStream 2.0</strong> (streaming seguro de aplicativos desktop no navegador) e <strong>Amazon WorkSpaces Secure Browser</strong> (navegação corporativa isolada na nuvem).</li>
+            <li><strong>Frontend Web e Dispositivos Móveis:</strong> <strong>AWS Amplify</strong> (hospedagem e criação rápida de apps web/mobile) e <strong>AWS AppSync</strong> (APIs GraphQL gerenciadas com sincronização em tempo real e offline).</li>
+            <li><strong>Internet das Coisas (IoT):</strong> <strong>AWS IoT Core</strong> (conecta bilhões de dispositivos IoT com segurança à nuvem sem gerenciar servidores).</li>
+            <li><strong>Ferramentas do Desenvolvedor (no escopo):</strong> <strong>AWS CLI</strong>, <strong>AWS CodeBuild</strong>, <strong>AWS CodePipeline</strong> e <strong>AWS X-Ray</strong>. <em>(Nota: AWS CodeDeploy, CodeArtifact, CodeGuru e CloudShell estão fora do escopo no guia v1.2.)</em></li>
           </ul>
         `,
         comparisonTable: {
@@ -1087,7 +1154,7 @@
             lang: 'EN (Legendas PT)',
             tag: 'Curso 2026',
             title: 'AWS CLF-C02 2026 — AI/ML, Analytics, Application Integration & DevOps',
-            desc: 'Cobertura completa de Bedrock, SageMaker, Rekognition, Athena, Kinesis, SQS, SNS e CloudWatch.',
+            desc: 'Cobertura completa de IA/ML (SageMaker IA, Rekognition, Kendra, Lex), Analytics (Athena, Glue, Kinesis, OpenSearch), SQS, SNS e CloudWatch.',
             url: 'https://www.youtube.com/watch?v=7HKot-brXFE'
           },
           {
@@ -1193,7 +1260,11 @@
             <li><strong>AWS Health Dashboard:</strong> mostra o status global dos serviços AWS e eventos personalizados que afetam diretamente a sua conta.</li>
             <li><strong>AWS Knowledge Center &amp; AWS re:Post:</strong> base de artigos oficiais e fórum de perguntas e respostas da comunidade AWS.</li>
             <li><strong>AWS Marketplace:</strong> catálogo digital para descobrir, testar e comprar softwares de terceiros prontos para rodar na AWS (a cobrança vem na própria fatura AWS!).</li>
-            <li><strong>AWS Partner Network (APN) &amp; AWS Professional Services:</strong> consultorias parceiras e especialistas da AWS para ajudar em projetos de migração e arquitetura.</li>
+            <li><strong>Opções completas de compra de computação (Tarefa 4.1):</strong> além de Sob Demanda, Instâncias Reservadas (com flexibilidade de tamanho/família e compartilhamento no Organizations), Spot e Savings Plans, lembre de <strong>Hosts Dedicados</strong> (servidor físico exclusivo — ideal para BYOL por núcleo/soquete), <strong>Instâncias Dedicadas</strong> (hardware isolado para uma única conta) e <strong>Reserva de Capacidade (Capacity Reservations)</strong> (garante capacidade em uma AZ específica sem desconto de compromisso).</li>
+            <li><strong>Tags de Alocação de Custos &amp; Relatórios de Custo e Uso (Tarefa 4.2):</strong> etiquetas (ex.: <code>Departamento=Financeiro</code>) ativadas no console aparecem nos <strong>Relatórios de custo e uso da AWS (CUR)</strong> e no Cost Explorer para rateio preciso entre áreas/projetos.</li>
+            <li><strong>Planos Oficiais do AWS Support (Tarefa 4.3):</strong> Atendimento ao cliente/comunidades (Basic, gratuito), <strong>AWS Developer Support</strong>, <strong>AWS Business Support</strong>, <strong>Suporte AWS Empresarial Rápido</strong> (Enterprise On-Ramp) e <strong>AWS Enterprise Support</strong>.</li>
+            <li><strong>Recursos Técnicos, Saúde e Abuso:</strong> <strong>AWS re:Post</strong> (comunidade de Q&amp;A), <strong>AWS Knowledge Center</strong>, <strong>Recomendações da AWS</strong>, <strong>AWS Health Dashboard</strong> e <strong>API do AWS Health</strong> (alertas personalizados e integração programática de eventos), além da <strong>Equipe de Confiança e Segurança da AWS (Trust &amp; Safety)</strong> para denunciar qualquer <strong>abuso</strong> de recursos AWS (ex.: ataques originados de IPs AWS).</li>
+            <li><strong>Rede de Parceiros da AWS (APN) &amp; AWS Marketplace:</strong> a APN reúne <strong>Provedores Independentes de Software (ISVs)</strong> e <strong>Integradores de Sistemas (SIs)</strong> — parceiros recebem treinamento, certificação, eventos e descontos por volume. O <strong>AWS Marketplace</strong> oferece gerenciamento de custos, governança e <strong>atribuição de direitos (entitlements)</strong> de software de terceiros. Já a assistência direta da AWS inclui <strong>AWS Professional Services</strong> e <strong>Arquitetos de Soluções da AWS</strong>.</li>
           </ul>
         `,
         comparisonTable: {
@@ -1708,7 +1779,7 @@
         domainId: 3,
         question: 'Uma fábrica possui uma linha de produção que exige execução de serviços AWS com latência ultrabaixa localmente, utilizando racks de hardware físico fornecidos e gerenciados pela AWS dentro do próprio prédio. Qual serviço é esse?',
         options: [
-          'AWS Wavelength',
+          'AWS Direct Connect',
           'AWS Outposts',
           'AWS Snowcone',
           'Amazon WorkSpaces'
@@ -1719,15 +1790,15 @@
       {
         id: 36,
         domainId: 3,
-        question: 'Uma startup deseja construir um assistente virtual de IA Generativa utilizando modelos fundacionais (LLMs) líderes de mercado via API, sem gerenciar GPUs ou infraestrutura. Qual serviço AWS deve utilizar?',
+        question: 'Uma empresa deseja fornecer aos seus funcionários e desenvolvedores um assistente de IA generativa gerenciado pela AWS capaz de responder perguntas sobre a base interna e acelerar tarefas de desenvolvimento. Qual serviço do guia CLF-C02 v1.2 atende a esse caso de uso?',
         options: [
-          'Amazon Bedrock',
+          'Amazon Q',
           'Amazon Rekognition',
           'Amazon Polly',
           'Amazon EMR'
         ],
         correct: [0],
-        explanation: 'O Amazon Bedrock é o serviço totalmente gerenciado da AWS para construir e escalar aplicações de IA Generativa usando Foundation Models via API.'
+        explanation: 'O Amazon Q é o assistente de IA generativa listado no Apêndice A do guia CLF-C02 v1.2, voltado para produtividade corporativa e apoio a desenvolvedores na AWS.'
       },
       {
         id: 37,
@@ -1849,6 +1920,270 @@
         ],
         correct: [0],
         explanation: 'Na AWS, transferir dados para DENTRO da nuvem (internet → AWS) geralmente é gratuito; paga-se principalmente pela SAÍDA de dados (AWS → internet) e transferência entre Regiões.'
+      }      ,
+      {
+        id: 46,
+        domainId: 1,
+        question: 'De acordo com o Guia Oficial CLF-C02 v1.2, qual resultado comercial está diretamente associado à adoção do AWS Cloud Adoption Framework (AWS CAF)?',
+        options: [
+          'Melhoria do desempenho em ESG (ambiental, social e de governança) e redução do risco comercial',
+          'Eliminação completa da necessidade de configurar permissões no AWS IAM',
+          'Substituição obrigatória de todas as aplicações on-premises por instâncias Spot',
+          'Isenção automática de custos de transferência de dados de saída para a internet'
+        ],
+        correct: [0],
+        explanation: 'A Tarefa 1.3 do guia CLF-C02 v1.2 destaca 4 resultados do AWS CAF: redução do risco comercial, melhoria do desempenho em ESG, aumento da receita e aumento da eficiência operacional.'
+      },
+      {
+        id: 47,
+        domainId: 1,
+        question: 'Uma empresa quer montar um caso de negócios (análise de custos e TCO) antes de migrar seu datacenter local para a AWS e acompanhar todas as migrações em um painel central. Quais DOIS serviços devem ser usados? (Selecione DUAS)',
+        multi: 2,
+        options: [
+          'Migration Evaluator',
+          'AWS Migration Hub',
+          'AWS Artifact',
+          'Amazon Polly',
+          'AWS Shield'
+        ],
+        correct: [0, 1],
+        explanation: 'O Migration Evaluator ajuda a criar o caso de negócios com estimativa de TCO antes da migração, e o AWS Migration Hub fornece um painel central para rastrear o status das migrações.'
+      },
+      {
+        id: 48,
+        domainId: 1,
+        question: 'Uma empresa já possui licenças perpétuas de software corporativo e deseja reaproveitá-las na AWS em vez de pagar novas licenças por hora. Qual modelo de licenciamento descreve essa estratégia?',
+        options: [
+          'Bring-Your-Own-License (BYOL)',
+          'Licenças incluídas (License Included)',
+          'Savings Plans de computação',
+          'Modelo de responsabilidade herdada'
+        ],
+        correct: [0],
+        explanation: 'A Tarefa 1.4 destaca a diferença entre BYOL (trazer licenças próprias já adquiridas) e licenças incluídas na cobrança AWS.'
+      },
+      {
+        id: 49,
+        domainId: 1,
+        question: 'Qual serviço AWS permite descobrir automaticamente servidores on-premises, configurações e dependências de rede para planejar uma migração para a nuvem?',
+        options: [
+          'AWS Application Discovery Service',
+          'Amazon Inspector',
+          'AWS Certificate Manager',
+          'Amazon QuickSight'
+        ],
+        correct: [0],
+        explanation: 'O AWS Application Discovery Service coleta informações sobre datacenters on-premises (uso de CPU, memória e conexões) para planejar a migração.'
+      },
+      {
+        id: 50,
+        domainId: 1,
+        question: 'Qual ferramenta gratuita no Console da AWS ajuda a revisar suas cargas de trabalho frente aos 6 pilares do AWS Well-Architected Framework e identificar riscos de alto impacto?',
+        options: [
+          'AWS Well-Architected Tool',
+          'AWS Budgets',
+          'AWS CloudTrail',
+          'Amazon GuardDuty'
+        ],
+        correct: [0],
+        explanation: 'O AWS Well-Architected Tool está no Apêndice A do guia v1.2 e fornece questionários guiados e planos de melhoria alinhados aos 6 pilares.'
+      },
+      {
+        id: 51,
+        domainId: 2,
+        question: 'Uma equipe de conformidade precisa coletar evidências continuamente e gerar relatórios prontos para auditorias internas e regulatórias sobre o uso da AWS. Qual serviço foi criado especificamente para isso?',
+        options: [
+          'AWS Audit Manager',
+          'AWS Artifact',
+          'AWS WAF',
+          'Amazon Macie'
+        ],
+        correct: [0],
+        explanation: 'Enquanto o AWS Artifact entrega relatórios de conformidade da própria AWS, o AWS Audit Manager automatiza a coleta contínua de evidências do SEU ambiente para auditorias.'
+      },
+      {
+        id: 52,
+        domainId: 2,
+        question: 'Após o Amazon GuardDuty detectar uma atividade suspeita na conta, o analista quer visualizar grafos de relacionamento para investigar rapidamente a causa raiz do incidente. Qual serviço auxilia nessa investigação?',
+        options: [
+          'Amazon Detective',
+          'AWS Shield',
+          'AWS Service Catalog',
+          'Amazon Translate'
+        ],
+        correct: [0],
+        explanation: 'O Amazon Detective analisa logs do CloudTrail, VPC Flow Logs e achados do GuardDuty para facilitar a investigação da causa raiz de eventos de segurança.'
+      },
+      {
+        id: 53,
+        domainId: 2,
+        question: 'Um aplicativo mobile precisa cadastrar milhões de usuários finais com login via e-mail/senha e provedores sociais (Google/Apple), sem gerenciar servidores de autenticação. Qual serviço AWS deve ser utilizado?',
+        options: [
+          'Amazon Cognito',
+          'AWS IAM Users',
+          'AWS CloudHSM',
+          'AWS License Manager'
+        ],
+        correct: [0],
+        explanation: 'O Amazon Cognito fornece autenticação, autorização e gerenciamento de usuários finais para aplicativos web e mobile (nunca crie IAM Users para clientes do seu app!).'
+      },
+      {
+        id: 54,
+        domainId: 2,
+        question: 'Uma organização quer criar rapidamente um ambiente multi-conta governado (Landing Zone) com guardrails de segurança pré-configurados sobre o AWS Organizations. Qual serviço usar?',
+        options: [
+          'AWS Control Tower',
+          'AWS CloudFormation Stack único',
+          'Amazon Inspector',
+          'AWS Backup'
+        ],
+        correct: [0],
+        explanation: 'O AWS Control Tower automatiza a criação e governança de um ambiente multi-conta seguro aplicando guardrails preventivos e detectivos.'
+      },
+      {
+        id: 55,
+        domainId: 2,
+        question: 'Uma empresa precisa compartilhar sub-redes de uma VPC e um AWS Transit Gateway com várias contas da sua organização sem duplicar recursos. Qual serviço permite esse compartilhamento seguro?',
+        options: [
+          'AWS Resource Access Manager (AWS RAM)',
+          'AWS Secrets Manager',
+          'AWS Directory Service',
+          'Amazon Route 53'
+        ],
+        correct: [0],
+        explanation: 'O AWS Resource Access Manager (AWS RAM) permite compartilhar recursos AWS de forma segura entre contas dentro do AWS Organizations.'
+      },
+      {
+        id: 56,
+        domainId: 2,
+        question: 'Quais DOIS recursos oficiais a AWS disponibiliza para consultar boas práticas, artigos técnicos e boletins atualizados de segurança? (Selecione DUAS)',
+        multi: 2,
+        options: [
+          'AWS Security Center',
+          'Blog de segurança da AWS (AWS Security Blog)',
+          'Amazon Lightsail',
+          'AWS Batch',
+          'Amazon AppStream 2.0'
+        ],
+        correct: [0, 1],
+        explanation: 'A Tarefa 2.4 do guia CLF-C02 v1.2 cita explicitamente o AWS Knowledge Center, o AWS Security Center e o Blog de segurança da AWS como fontes oficiais de informações de segurança.'
+      },
+      {
+        id: 57,
+        domainId: 2,
+        question: 'Uma empresa quer disponibilizar um portal interno onde equipes só possam provisionar arquiteturas e templates de TI previamente aprovados pela equipe de segurança. Qual serviço atende a esse requisito?',
+        options: [
+          'AWS Service Catalog',
+          'AWS Marketplace',
+          'AWS Artifact',
+          'Amazon Cognito'
+        ],
+        correct: [0],
+        explanation: 'O AWS Service Catalog permite criar e gerenciar catálogos internos de produtos de TI aprovados para uso corporativo em conformidade.'
+      },
+      {
+        id: 58,
+        domainId: 3,
+        question: 'Uma empresa possui dezenas de VPCs e escritórios on-premises e deseja substituir conexões ponto a ponto complexas por um único hub central de roteamento de rede. Qual serviço AWS deve usar?',
+        options: [
+          'AWS Transit Gateway',
+          'AWS PrivateLink',
+          'Amazon CloudFront',
+          'Amazon Route 53'
+        ],
+        correct: [0],
+        explanation: 'O AWS Transit Gateway atua como um roteador central em nuvem (topologia estrela) para interconectar múltiplas VPCs e redes on-premises.'
+      },
+      {
+        id: 59,
+        domainId: 3,
+        question: 'Uma equipe precisa conectar sua VPC a um serviço hospedado em outra conta AWS de forma totalmente privada, sem que o tráfego passe pela internet pública. Qual serviço usar?',
+        options: [
+          'AWS PrivateLink',
+          'Internet Gateway',
+          'AWS Global Accelerator',
+          'Amazon SES'
+        ],
+        correct: [0],
+        explanation: 'O AWS PrivateLink fornece conectividade privada entre VPCs, serviços da AWS e aplicações on-premises mantendo o tráfego dentro da rede privada da AWS.'
+      },
+      {
+        id: 60,
+        domainId: 3,
+        question: 'Funcionários em trabalho remoto precisam acessar aplicações Windows corporativas diretamente pelo navegador sem instalar software local ou manter desktops virtuais persistentes. Qual serviço de computação para usuário final usar?',
+        options: [
+          'Amazon AppStream 2.0',
+          'Amazon EC2 Spot',
+          'AWS Elastic Beanstalk',
+          'AWS IoT Core'
+        ],
+        correct: [0],
+        explanation: 'Na Tarefa 3.8, o Amazon AppStream 2.0 entrega streaming seguro de aplicativos desktop via navegador; já o Amazon WorkSpaces entrega desktops virtuais completos.'
+      },
+      {
+        id: 61,
+        domainId: 3,
+        question: 'Uma rede social precisa armazenar relacionamentos complexos altamente conectados entre milhões de usuários para gerar recomendações em tempo real. Qual banco de dados gerenciado da AWS é o ideal?',
+        options: [
+          'Amazon Neptune',
+          'Amazon DocumentDB',
+          'Amazon Redshift',
+          'Amazon S3 Glacier'
+        ],
+        correct: [0],
+        explanation: 'O Amazon Neptune é o banco de dados de grafos totalmente gerenciado da AWS, ideal para redes sociais, detecção de fraudes e motores de recomendação.'
+      },
+      {
+        id: 62,
+        domainId: 3,
+        question: 'Uma empresa de manufatura quer conectar milhares de sensores industriais com segurança à nuvem AWS usando MQTT/HTTPS sem gerenciar servidores. Qual serviço atende a esse cenário?',
+        options: [
+          'AWS IoT Core',
+          'AWS AppSync',
+          'Amazon Connect',
+          'AWS Storage Gateway'
+        ],
+        correct: [0],
+        explanation: 'A Tarefa 3.8 destaca o AWS IoT Core como o serviço gerenciado para conectar e gerenciar dispositivos de Internet das Coisas (IoT) na AWS.'
+      },
+      {
+        id: 63,
+        domainId: 3,
+        question: 'Uma equipe de desenvolvimento quer criar rapidamente uma API GraphQL gerenciada com sincronização de dados em tempo real e suporte offline para um aplicativo mobile. Qual serviço usar?',
+        options: [
+          'AWS AppSync',
+          'AWS Batch',
+          'Amazon OpenSearch Service',
+          'AWS Elastic Disaster Recovery'
+        ],
+        correct: [0],
+        explanation: 'Na categoria Web e dispositivos móveis de frontend (Tarefa 3.8), o AWS AppSync cria APIs GraphQL gerenciadas com atualizações em tempo real e acesso offline.'
+      },
+      {
+        id: 64,
+        domainId: 3,
+        question: 'Uma empresa deseja garantir recuperação rápida de seus servidores locais críticos na AWS com replicação contínua em nível de bloco e mínimo tempo de inatividade em caso de desastre. Qual serviço usar?',
+        options: [
+          'AWS Elastic Disaster Recovery (AWS DRS)',
+          'Amazon S3 Glacier Deep Archive',
+          'AWS Pricing Calculator',
+          'Amazon Kendra'
+        ],
+        correct: [0],
+        explanation: 'O AWS Elastic Disaster Recovery (presente no Apêndice A em Armazenamento) mantém replicação contínua para failover rápido na AWS com baixo RPO e RTO.'
+      },
+      {
+        id: 65,
+        domainId: 4,
+        question: 'Um cliente detecta ataques de varredura de portas originados de um endereço IP pertencente à AWS e precisa reportar esse uso indevido oficialmente. Qual equipe da AWS deve ser acionada?',
+        options: [
+          'Equipe de Confiança e Segurança da AWS (AWS Trust & Safety)',
+          'AWS Professional Services',
+          'AWS Cost Explorer',
+          'Amazon GuardDuty'
+        ],
+        correct: [0],
+        explanation: 'A Tarefa 4.3 do guia CLF-C02 v1.2 especifica que a Equipe de Confiança e Segurança da AWS (Trust & Safety) é responsável por receber e tratar denúncias de abuso dos recursos AWS.'
       }
     ];
 
@@ -1882,7 +2217,7 @@
       { id: 22, domainId: 3, front: 'Classes do Amazon S3', back: 'Standard (frequente), Intelligent-Tiering (imprevisível), Standard-IA / One Zone-IA (infrequente), Glacier Instant / Flexible / Deep Archive (mais barato, 12h).', keyword: '11 noves de durabilidade' },
       { id: 23, domainId: 3, front: 'EBS vs. EFS vs. Instance Store', back: 'EBS = bloco p/ 1 EC2 (1 AZ). EFS = arquivos NFS compartilhados entre várias EC2 Linux (multi-AZ). Instance Store = efêmero (perde ao parar).', keyword: 'Compartilhado Linux = EFS' },
       { id: 24, domainId: 3, front: 'RDS / Aurora vs. DynamoDB vs. Redshift', back: 'RDS/Aurora = relacional SQL (Aurora até 5x MySQL). DynamoDB = NoSQL serverless milissegundos. Redshift = Data Warehouse para BI (OLAP).', keyword: 'SQL | NoSQL | Data Warehouse' },
-      { id: 25, domainId: 3, front: 'Amazon Bedrock vs. SageMaker', back: 'Bedrock = IA Generativa com modelos fundacionais prontos via API. SageMaker = construir, treinar e implantar modelos próprios de ML.', keyword: 'IA Generativa = Bedrock' },
+      { id: 25, domainId: 3, front: 'Amazon Q vs. Amazon SageMaker IA', back: 'Amazon Q = assistente de IA generativa para empresas e devs. SageMaker IA = plataforma completa para construir, treinar e implantar modelos próprios de ML.', keyword: 'Escopo CLF-C02 v1.2' },
       { id: 26, domainId: 3, front: 'Amazon Athena vs. AWS Glue vs. QuickSight', back: 'Athena = SQL serverless direto no S3. Glue = ETL (preparar/transformar dados). QuickSight = dashboards de BI.', keyword: 'SQL no S3 = Athena' },
 
       // Domain 4 (6)
@@ -1891,8 +2226,70 @@
       { id: 29, domainId: 4, front: 'Consolidated Billing (AWS Organizations)', back: 'Fatura única gratuita que soma o consumo de todas as contas para descontos por volume e compartilha Reserved Instances / Savings Plans.', keyword: 'Desconto por volume agregado' },
       { id: 30, domainId: 4, front: 'Plano de Suporte AWS Business', back: 'Plano MAIS ECONÔMICO com suporte técnico 24/7 (telefone/chat/e-mail), SLA de 1h para produção parada, Support API e Trusted Advisor COMPLETO.', keyword: 'Mais barato com 24/7 + TA Full' },
       { id: 31, domainId: 4, front: 'Plano de Suporte AWS Enterprise', back: 'Único plano com TAM (Technical Account Manager) DEDICADO exclusivo, Concierge Support e SLA de 15 minutos para incidentes críticos.', keyword: 'TAM dedicado + 15 min' },
-      { id: 32, domainId: 4, front: 'AWS Trusted Advisor (5 categorias)', back: 'Inspeciona automaticamente: 1) Otimização de Custos, 2) Performance, 3) Segurança, 4) Tolerância a Falhas, 5) Limites de Serviço (Service Quotas).', keyword: '5 pilares de recomendação' }
+      { id: 32, domainId: 4, front: 'AWS Trusted Advisor (5 categorias)', back: 'Inspeciona automaticamente: 1) Otimização de Custos, 2) Performance, 3) Segurança, 4) Tolerância a Falhas, 5) Limites de Serviço (Service Quotas).', keyword: '5 pilares de recomendação' }      ,
+      { id: 33, domainId: 1, front: 'AWS CAF — 4 Resultados de Negócio (v1.2)', back: 'Redução do risco comercial, melhoria do desempenho em ESG (ambiental, social e governança), aumento da receita e aumento da eficiência operacional.', keyword: 'Tarefa 1.3 · ESG' },
+      { id: 34, domainId: 1, front: 'Migration Evaluator vs. Migration Hub vs. Application Discovery', back: 'Discovery = inventário on-premises. Evaluator = caso de negócios/TCO antes de migrar. Migration Hub = painel central do progresso da migração.', keyword: 'Migração (Apêndice A)' },
+      { id: 35, domainId: 1, front: 'Pontuação Compensatória & Tarefas Fora do Escopo', back: 'Basta 700/1000 no total (não precisa passar por domínio). Fora do escopo: codificação, design de arquitetura, troubleshooting, implementação e testes de carga.', keyword: 'Regras CLF-C02 v1.2' },
+      { id: 36, domainId: 2, front: 'AWS Audit Manager vs. AWS Artifact', back: 'Artifact = baixa relatórios de conformidade DA AWS (ISO/SOC). Audit Manager = coleta contínua de evidências do SEU ambiente para auditorias.', keyword: 'Auditoria Contínua' },
+      { id: 37, domainId: 2, front: 'Amazon Detective vs. Amazon GuardDuty', back: 'GuardDuty = detecta ameaças com ML. Detective = analisa grafos de logs para investigar a causa raiz de incidentes de segurança.', keyword: 'Detectar vs. Investigar' },
+      { id: 38, domainId: 2, front: 'Amazon Cognito vs. Centro de Identidade do IAM', back: 'Cognito = login/cadastro de usuários finais de apps web/mobile (milhões). Centro de Identidade do IAM = SSO corporativo para funcionários acessarem contas AWS.', keyword: 'Clientes vs. Funcionários' },
+      { id: 39, domainId: 2, front: 'AWS Control Tower vs. AWS RAM vs. AWS Service Catalog', back: 'Control Tower = multi-conta com guardrails (Landing Zone). RAM = compartilha recursos entre contas. Service Catalog = catálogo interno de arquiteturas aprovadas.', keyword: 'Governança Multi-Conta' },
+      { id: 40, domainId: 3, front: 'AWS Transit Gateway vs. AWS PrivateLink', back: 'Transit Gateway = hub central conectando dezenas de VPCs e on-premises. PrivateLink = expõe/acessa serviços entre VPCs de forma privada sem internet.', keyword: 'Redes Avançadas (3.5)' },
+      { id: 41, domainId: 3, front: 'Amazon WorkSpaces vs. AppStream 2.0 vs. Secure Browser', back: 'WorkSpaces = desktop virtual completo. AppStream 2.0 = streaming de apps desktop no navegador. Secure Browser = navegação corporativa isolada.', keyword: 'Usuário Final (Tarefa 3.8)' },
+      { id: 42, domainId: 3, front: 'Amazon DocumentDB vs. Amazon Neptune vs. OpenSearch', back: 'DocumentDB = NoSQL documentos (MongoDB). Neptune = banco de grafos (redes sociais/fraude). OpenSearch = busca e análise de logs em tempo real.', keyword: 'Bancos & Analytics' },
+      { id: 43, domainId: 3, front: 'AWS AppSync vs. AWS Amplify vs. AWS IoT Core', back: 'Amplify = cria/hospeda apps web e mobile. AppSync = APIs GraphQL gerenciadas com tempo real/offline. IoT Core = conecta dispositivos IoT com segurança.', keyword: 'Frontend & IoT (3.8)' },
+      { id: 44, domainId: 4, front: 'Equipe Trust & Safety vs. APN vs. Tags de Alocação', back: 'Trust & Safety = denunciar abuso de recursos AWS. APN = parceiros (ISVs e Integradores de Sistemas). Tags de Alocação = rateio de custos no CUR/Cost Explorer.', keyword: 'Tarefa 4.2 e 4.3' }
     ];
+
+
+    const GUIDE_V12_TASKS = [
+      { d: 1, code: '1.1', title: 'Definir os benefícios da nuvem AWS', mod: 1 },
+      { d: 1, code: '1.2', title: 'Identificar os princípios de design da nuvem AWS (Well-Architected)', mod: 2 },
+      { d: 1, code: '1.3', title: 'Compreender os benefícios e as estratégias de migração (AWS CAF, Snow, DMS)', mod: 2 },
+      { d: 1, code: '1.4', title: 'Compreender os conceitos dos aspectos econômicos da nuvem (BYOL, right-sizing)', mod: 1 },
+      { d: 2, code: '2.1', title: 'Compreender o modelo de responsabilidade compartilhada da AWS', mod: 3 },
+      { d: 2, code: '2.2', title: 'Compreender segurança, governança e conformidade (Artifact, Audit Manager, Config)', mod: 4 },
+      { d: 2, code: '2.3', title: 'Identificar recursos de gerenciamento de acesso (IAM, MFA, Root, Identity Center)', mod: 3 },
+      { d: 2, code: '2.4', title: 'Identificar componentes e recursos de segurança (WAF, Shield, GuardDuty, Security Center)', mod: 4 },
+      { d: 3, code: '3.1', title: 'Definir métodos de implantação e operação (Console, CLI, SDKs, APIs, IaC)', mod: 5 },
+      { d: 3, code: '3.2', title: 'Definir a infraestrutura global (Regiões, AZs, locais de borda, multi-Região)', mod: 5 },
+      { d: 3, code: '3.3', title: 'Identificar serviços computacionais (EC2, ECS, EKS, Fargate, Lambda, ELB, Auto Scaling)', mod: 5 },
+      { d: 3, code: '3.4', title: 'Identificar serviços de banco de dados (RDS, Aurora, DynamoDB, ElastiCache, DMS, SCT)', mod: 6 },
+      { d: 3, code: '3.5', title: 'Identificar serviços de rede (VPC, Subnets, SG, NACL, Route 53, VPN, Direct Connect)', mod: 5 },
+      { d: 3, code: '3.6', title: 'Identificar serviços de armazenamento (S3, EBS, EFS, FSx, Storage Gateway, AWS Backup)', mod: 6 },
+      { d: 3, code: '3.7', title: 'Identificar serviços de IA/ML e Analytics (SageMaker IA, Q, Lex, Kendra, Athena, Glue, Kinesis)', mod: 7 },
+      { d: 3, code: '3.8', title: 'Identificar serviços de outras categorias (SQS, SNS, Connect, SES, WorkSpaces, AppStream, Amplify, IoT Core)', mod: 7 },
+      { d: 4, code: '4.1', title: 'Comparar modelos de preços (On-Demand, RI, Spot, Savings Plans, Hosts Dedicados, Reserva de Capacidade)', mod: 8 },
+      { d: 4, code: '4.2', title: 'Gerenciamento de cobrança, orçamento e custos (Budgets, Cost Explorer, Calculator, Organizations, Tags)', mod: 8 },
+      { d: 4, code: '4.3', title: 'Recursos técnicos e opções do AWS Support (Planos, Trusted Advisor, Health API, Trust & Safety, APN)', mod: 8 }
+    ];
+
+    const GUIDE_V12_SCOPE = {
+      inScope: [
+        ['Analytics', 'Amazon Athena, Amazon EMR, AWS Glue, Amazon Kinesis, Amazon OpenSearch Service, Amazon QuickSight, Amazon Redshift'],
+        ['Integração de aplicações', 'Amazon EventBridge, Amazon SNS, Amazon SQS, AWS Step Functions'],
+        ['Aplicações empresariais', 'Amazon Connect, Amazon SES'],
+        ['Gerenciamento financeiro', 'AWS Budgets, Relatórios de custo e uso da AWS (CUR), AWS Cost Explorer, AWS Marketplace'],
+        ['Computação & Contêineres', 'AWS Batch, Amazon EC2, AWS Elastic Beanstalk, Amazon Lightsail, AWS Outposts, Amazon ECR, Amazon ECS, Amazon EKS'],
+        ['Sem servidor', 'AWS Fargate, AWS Lambda'],
+        ['Bancos de dados', 'Amazon Aurora, Amazon DocumentDB, Amazon DynamoDB, Amazon ElastiCache, Amazon Neptune, Amazon RDS'],
+        ['Ferramentas do desenvolvedor', 'AWS CLI, AWS CodeBuild, AWS CodePipeline, AWS X-Ray'],
+        ['Usuário final, Frontend & IoT', 'Amazon AppStream 2.0, Amazon WorkSpaces, WorkSpaces Secure Browser, AWS Amplify, AWS AppSync, AWS IoT Core'],
+        ['Machine Learning (IA/ML)', 'Amazon Comprehend, Amazon Kendra, Amazon Lex, Amazon Polly, Amazon Q, Amazon Rekognition, Amazon SageMaker IA, Amazon Textract, Amazon Transcribe, Amazon Translate'],
+        ['Gerenciamento e governança', 'AWS Auto Scaling, AWS CloudFormation, AWS CloudTrail, Amazon CloudWatch, AWS Compute Optimizer, AWS Config, AWS Control Tower, AWS Health Dashboard, AWS License Manager, Console AWS, AWS Organizations, AWS Service Catalog, Service Quotas, AWS Systems Manager, AWS Trusted Advisor, AWS Well-Architected Tool'],
+        ['Migração e transferência', 'AWS Application Discovery Service, AWS Application Migration Service, AWS DMS, Migration Evaluator, AWS Migration Hub, AWS SCT, Família AWS Snow'],
+        ['Redes e entrega de conteúdo', 'Amazon API Gateway, Amazon CloudFront, AWS Direct Connect, AWS Global Accelerator, AWS PrivateLink, Amazon Route 53, AWS Transit Gateway, Amazon VPC, AWS VPN (Site-to-Site e Client VPN)'],
+        ['Segurança e conformidade', 'AWS Artifact, AWS Audit Manager, AWS Certificate Manager (ACM), AWS CloudHSM, Amazon Cognito, Amazon Detective, AWS Directory Service, AWS Firewall Manager, Amazon GuardDuty, AWS IAM, Centro de Identidade do IAM, Amazon Inspector, AWS KMS, Amazon Macie, AWS RAM, AWS Secrets Manager, AWS Security Hub, AWS Shield, AWS WAF'],
+        ['Armazenamento', 'AWS Backup, Amazon EBS, Amazon EFS, AWS Elastic Disaster Recovery, Amazon FSx, Amazon S3, Amazon S3 Glacier, AWS Storage Gateway']
+      ],
+      outOfScope: [
+        'Tarefas fora do escopo: Codificação, Design de arquitetura em nuvem, Solução de problemas, Implementação, Testes de carga e desempenho',
+        'Analytics: Amazon AppFlow, AWS Clean Rooms, AWS Data Exchange, Amazon DataZone, Amazon MSK, Amazon Timestream',
+        'Computação / Apps / Mídia: AWS App Runner, AWS Copilot, AWS Wavelength, Amazon WorkDocs, Amazon WorkMail, AWS Elemental / IVS, Amazon GameLift, AWS RoboMaker',
+        'Dev / Bancos / Custos: AWS CodeArtifact, AWS CodeDeploy, Amazon CodeGuru, AWS CloudShell, AWS Device Farm, Amazon Keyspaces, Amazon MemoryDB, AWS Billing Conductor, AWS IQ, AMS',
+        'ML / IoT / Redes / Segurança / Storage: Amazon Fraud Detector, Amazon Personalize, AWS Panorama, AWS IoT Greengrass, AWS Network Firewall, Amazon VPC Lattice, AWS Transfer Family, Amazon FSx para Lustre'
+      ]
+    };
 
     const COMPARISONS = [
       {
@@ -2405,8 +2802,8 @@
             <svg viewBox="0 0 640 220" class="w-full h-auto max-h-56" role="img" aria-label="IA, Analytics e Integração AWS">
               <rect x="14" y="20" width="194" height="180" rx="12" fill="color-mix(in srgb, var(--chart-2) 13%, transparent)" stroke="var(--chart-2)" stroke-width="1.5"/>
               <text x="28" y="46" fill="var(--foreground)" font-size="13" font-weight="700">IA &amp; Machine Learning</text>
-              <text x="28" y="74" fill="var(--foreground)" font-size="12">• Bedrock (IA Generativa)</text>
-              <text x="28" y="98" fill="var(--foreground)" font-size="12">• SageMaker (Treinar ML)</text>
+              <text x="28" y="74" fill="var(--foreground)" font-size="12">• Amazon Q (Assistente IA)</text>
+              <text x="28" y="98" fill="var(--foreground)" font-size="12">• SageMaker IA (Treinar ML)</text>
               <text x="28" y="122" fill="var(--foreground)" font-size="12">• Rekognition (Imagens)</text>
               <text x="28" y="146" fill="var(--foreground)" font-size="12">• Polly (Texto → Voz)</text>
               <text x="28" y="170" fill="var(--foreground)" font-size="12">• Transcribe (Voz → Texto)</text>
@@ -2468,11 +2865,11 @@
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div class="space-y-3 max-w-2xl">
                 <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full soft-primary text-[var(--primary)] text-xs font-semibold">
-                  <span>Exame Ativo · Guia Oficial CLF-C02</span>
+                  <span>Exame Ativo · Guia Oficial CLF-C02 (Versão 1.2)</span>
                 </div>
                 <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Curso Preparatório AWS Cloud Practitioner (CLF-C02)</h2>
                 <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
-                  Feito para iniciantes do zero até a aprovação: <strong>8 módulos didáticos</strong> com mini-aulas narradas em slides, textos claros com pegadinhas de prova, curadoria de vídeo-aulas oficiais em português, <strong>32 flashcards</strong> e <strong>45 questões comentadas</strong> no padrão real da AWS.
+                  Alinhado 100% ao <strong>Guia Oficial CLF-C02 versão 1.2</strong>: <strong>8 módulos com videoaulas MP4 narradas por voz neural</strong>, todas as <strong>19 Declarações de Tarefa</strong>, buscador <em>Dentro vs. Fora do Escopo</em> (Apêndice A), <strong>44 flashcards</strong> e <strong>Simulado Oficial de 65 questões (90 min)</strong>.
                 </p>
                 <div class="flex flex-wrap gap-2.5 pt-1">
                   <button onclick="openModule(${nextModule.id}, 'video')" class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity flex items-center gap-2">
@@ -2570,7 +2967,7 @@
                 }).join('')}
               </div>
               <div class="p-3 rounded-xl soft-warning border border-warning-soft text-xs leading-relaxed">
-                <strong>Dica de Prova:</strong> A prova CLF-C02 não exige programação, nem penaliza respostas erradas. Nunca deixe questões em branco!
+                <strong>Guia Oficial v1.2 (Pontuação Compensatória):</strong> basta 700/1000 no geral (não exige corte por domínio). Sem penalidade por chutar! <strong>Fora do escopo:</strong> codificação, design de arquitetura, troubleshooting, implementação e testes de carga.
               </div>
             </section>
 
@@ -2601,6 +2998,51 @@
               </div>
             </section>
           </div>
+
+
+          <!-- Official CLF-C02 v1.2 Exam Guide Reference -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold">📋 Guia Oficial AWS CLF-C02 (Versão 1.2) — Tarefas &amp; Escopo</h3>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Pesquise qualquer serviço da AWS para verificar se está <strong>Dentro</strong> ou <strong>Fora do Escopo</strong> (Apêndice A) e acesse o módulo correspondente.</p>
+              </div>
+              <a href="https://d1.awsstatic.com/pt_BR/training-and-certification/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Exam-Guide.pdf" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold hover:bg-[var(--secondary)] shrink-0 text-center">
+                Abrir PDF Oficial ↗
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <!-- 19 Task Statements -->
+              <div class="lg:col-span-6 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">19 Declarações de Tarefa Oficiais</div>
+                <div class="max-h-72 overflow-y-auto scrollbar-thin space-y-1.5 pr-1">
+                  ${GUIDE_V12_TASKS.map(t => {
+                    const dm = getDomainById(t.d);
+                    return `
+                      <button onclick="openModule(${t.mod}, 'text')" class="w-full text-left p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] hover:border-primary-soft flex items-start justify-between gap-2 text-xs transition-all">
+                        <span class="flex items-start gap-2 min-w-0">
+                          <span class="px-1.5 py-0.5 rounded font-bold shrink-0 ${dm.softClass}" style="color:var(${dm.colorVar})">${t.code}</span>
+                          <span class="leading-snug">${t.title}</span>
+                        </span>
+                        <span class="text-[var(--muted-foreground)] shrink-0">Mód. ${t.mod} →</span>
+                      </button>`;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- In-Scope vs Out-of-Scope Checker -->
+              <div class="lg:col-span-6 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Apêndice A · Dentro vs. Fora do Escopo</div>
+                </div>
+                <input id="scope-search-input" type="search" value="${escapeHtml(state.scopeQuery || '')}" oninput="state.scopeQuery=this.value; updateScopeSearchList()" placeholder="Ex.: Amazon Q, CodeDeploy, FSx, Cognito, Wavelength..." class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs focus:outline-none focus:border-[var(--primary)]" />
+                <div id="scope-search-results" class="max-h-60 overflow-y-auto scrollbar-thin space-y-2 pr-1">
+                  ${renderScopeSearchResults(state.scopeQuery || '')}
+                </div>
+              </div>
+            </div>
+          </section>
 
           <!-- Module Curriculum Grid -->
           <section class="space-y-3">
@@ -3012,10 +3454,10 @@
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
 
-      if (preset === 'full') pool = pool.slice(0, 40);
+      if (preset === 'full') pool = pool.slice(0, 65);
       else if (preset === 'quick') pool = pool.slice(0, 15);
 
-      const minutes = preset === 'full' ? 55 : preset === 'quick' ? 20 : Math.max(12, pool.length * 1.5);
+      const minutes = preset === 'full' ? 90 : preset === 'quick' ? 20 : Math.max(12, pool.length * 1.5);
       state.exam = {
         status: 'running',
         mode,
@@ -3148,7 +3590,7 @@
                   <div class="space-y-2">
                     <div class="flex items-center justify-between">
                       <span class="px-2.5 py-0.5 rounded-full soft-primary text-[var(--primary)] text-xs font-bold">Recomendado</span>
-                      <span class="text-xs text-[var(--muted-foreground)]">40 questões · 55 min</span>
+                      <span class="text-xs text-[var(--muted-foreground)]">65 questões · 90 min</span>
                     </div>
                     <h3 class="text-base font-bold">Simulado Oficial Completo CLF-C02</h3>
                     <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
@@ -3647,7 +4089,7 @@
     }
 
     // Metadados dos vídeos MP4 (duração e capítulos em segundos) — gerados na renderização
-    const VIDEO_META = {"1": {"duration": 183.2, "chapters": [{"t": 0.0, "label": "Abertura"}, {"t": 6.8, "label": "O que é Computação em Nuvem?"}, {"t": 45.1, "label": "As 6 Vantagens da Nuvem AWS"}, {"t": 95.0, "label": "Modelos de Implantação: Cloud, Híbrida e On-Premises"}, {"t": 132.5, "label": "IaaS, PaaS, SaaS e Economia da Nuvem (TCO)"}, {"t": 175.1, "label": "Encerramento"}]}, "2": {"duration": 188.4, "chapters": [{"t": 0.0, "label": "Abertura"}, {"t": 9.1, "label": "Os 6 Pilares do AWS Well-Architected Framework"}, {"t": 56.0, "label": "Princípios de Design na Nuvem"}, {"t": 91.9, "label": "AWS Cloud Adoption Framework (AWS CAF)"}, {"t": 129.9, "label": "As 7 Estratégias de Migração (7 Rs) e Ferramentas"}, {"t": 180.1, "label": "Encerramento"}]}, "3": {"duration": 194.5, "chapters": [{"t": 0.0, "label": "Abertura"}, {"t": 6.5, "label": "Segurança DA Nuvem vs. Segurança NA Nuvem"}, {"t": 56.3, "label": "Como a Responsabilidade Muda por Serviço (EC2 vs RDS vs S3/Lambda)"}, {"t": 99.3, "label": "AWS IAM: Usuários, Grupos, Policies e Roles"}, {"t": 141.1, "label": "Conta Root, MFA, IAM Identity Center e AWS Organizations"}, {"t": 186.1, "label": "Encerramento"}]}, "4": {"duration": 201.2, "chapters": [{"t": 0.0, "label": "Abertura"}, {"t": 7.2, "label": "Proteção de Borda: AWS Shield vs. AWS WAF vs. Firewall Manager"}, {"t": 51.5, "label": "Detecção Inteligente: GuardDuty, Inspector, Macie e Security Hub"}, {"t": 99.3, "label": "Criptografia e Segredos: KMS, CloudHSM, ACM e Secrets Manager"}, {"t": 147.3, "label": "Auditoria e Conformidade: CloudTrail, AWS Config e AWS Artifact"}, {"t": 192.9, "label": "Encerramento"}]}, "5": {"duration": 207.8, "chapters": [{"t": 0.0, "label": "Abertura"}, {"t": 6.6, "label": "Infraestrutura Global: Regiões, AZs e Edge Locations"}, {"t": 57.7, "label": "Computação: EC2, Lambda, Containers, ELB e Auto Scaling"}, {"t": 104.8, "label": "Redes na AWS: Amazon VPC, Subnets, Gateways e Firewalls"}, {"t": 155.2, "label": "DNS, CDN e Conectividade Híbrida"}, {"t": 199.5, "label": "Encerramento"}]}, "6": {"duration": 207.7, "chapters": [{"t": 0.0, "label": "Abertura"}, {"t": 9.0, "label": "Amazon S3: Armazenamento de Objetos e suas 7 Classes"}, {"t": 59.5, "label": "EBS vs. EFS vs. Instance Store vs. Storage Gateway"}, {"t": 105.3, "label": "Bancos Relacionais (SQL): Amazon RDS e Amazon Aurora"}, {"t": 148.9, "label": "NoSQL, Cache, Data Warehouse e Migração de Bancos"}, {"t": 199.3, "label": "Encerramento"}]}, "7": {"duration": 206.2, "chapters": [{"t": 0.0, "label": "Abertura"}, {"t": 9.0, "label": "Inteligência Artificial & Machine Learning na AWS"}, {"t": 60.0, "label": "Analytics e Big Data na AWS"}, {"t": 104.3, "label": "Integração e Desacoplamento: SQS, SNS, EventBridge e Step Functions"}, {"t": 151.5, "label": "Monitoramento, DevOps e Outros Serviços Úteis"}, {"t": 197.9, "label": "Encerramento"}]}, "8": {"duration": 206.9, "chapters": [{"t": 0.0, "label": "Abertura"}, {"t": 6.5, "label": "Os 3 Pilares de Preço AWS e Modelos de Compra do EC2"}, {"t": 63.6, "label": "Ferramentas de Custos: Calculator vs. Budgets vs. Cost Explorer vs. CUR"}, {"t": 110.4, "label": "Faturamento Consolidado (AWS Organizations) e Free Tier"}, {"t": 144.5, "label": "Planos de Suporte AWS e Recursos Técnicos"}, {"t": 198.7, "label": "Encerramento"}]}}; /*VIDEO_META_MARKER*/
+    const VIDEO_META = {"1": {"duration": 183.2, "chapters": [{"t": 0.0, "label": "Abertura"}, {"t": 6.8, "label": "O que é Computação em Nuvem?"}, {"t": 45.1, "label": "As 6 Vantagens da Nuvem AWS"}, {"t": 95.0, "label": "Modelos de Implantação: Cloud, Híbrida e On-Premises"}, {"t": 132.5, "label": "IaaS, PaaS, SaaS e Economia da Nuvem (TCO)"}, {"t": 175.1, "label": "Encerramento"}]}, "2": {"duration": 188.4, "chapters": [{"t": 0.0, "label": "Abertura"}, {"t": 9.1, "label": "Os 6 Pilares do AWS Well-Architected Framework"}, {"t": 56.0, "label": "Princípios de Design na Nuvem"}, {"t": 91.9, "label": "AWS Cloud Adoption Framework (AWS CAF)"}, {"t": 129.9, "label": "As 7 Estratégias de Migração (7 Rs) e Ferramentas"}, {"t": 180.1, "label": "Encerramento"}]}, "3": {"duration": 194.5, "chapters": [{"t": 0.0, "label": "Abertura"}, {"t": 6.5, "label": "Segurança DA Nuvem vs. Segurança NA Nuvem"}, {"t": 56.3, "label": "Como a Responsabilidade Muda por Serviço (EC2 vs RDS vs S3/Lambda)"}, {"t": 99.3, "label": "AWS IAM: Usuários, Grupos, Policies e Roles"}, {"t": 141.1, "label": "Conta Root, MFA, IAM Identity Center e AWS Organizations"}, {"t": 186.1, "label": "Encerramento"}]}, "4": {"duration": 201.2, "chapters": [{"t": 0.0, "label": "Abertura"}, {"t": 7.2, "label": "Proteção de Borda: AWS Shield vs. AWS WAF vs. Firewall Manager"}, {"t": 51.5, "label": "Detecção Inteligente: GuardDuty, Inspector, Macie e Security Hub"}, {"t": 99.3, "label": "Criptografia e Segredos: KMS, CloudHSM, ACM e Secrets Manager"}, {"t": 147.3, "label": "Auditoria e Conformidade: CloudTrail, AWS Config e AWS Artifact"}, {"t": 192.9, "label": "Encerramento"}]}, "5": {"duration": 207.8, "chapters": [{"t": 0.0, "label": "Abertura"}, {"t": 6.6, "label": "Infraestrutura Global: Regiões, AZs e Edge Locations"}, {"t": 57.7, "label": "Computação: EC2, Lambda, Containers, ELB e Auto Scaling"}, {"t": 104.8, "label": "Redes na AWS: Amazon VPC, Subnets, Gateways e Firewalls"}, {"t": 155.2, "label": "DNS, CDN e Conectividade Híbrida"}, {"t": 199.5, "label": "Encerramento"}]}, "6": {"duration": 207.7, "chapters": [{"t": 0.0, "label": "Abertura"}, {"t": 9.0, "label": "Amazon S3: Armazenamento de Objetos e suas 7 Classes"}, {"t": 59.5, "label": "EBS vs. EFS vs. Instance Store vs. Storage Gateway"}, {"t": 105.3, "label": "Bancos Relacionais (SQL): Amazon RDS e Amazon Aurora"}, {"t": 148.9, "label": "NoSQL, Cache, Data Warehouse e Migração de Bancos"}, {"t": 199.3, "label": "Encerramento"}]}, "7": {"duration": 235.4, "chapters": [{"t": 0.0, "label": "Abertura"}, {"t": 9.0, "label": "Inteligência Artificial & Machine Learning na AWS"}, {"t": 70.7, "label": "Analytics e Big Data na AWS"}, {"t": 115.0, "label": "Integração e Desacoplamento: SQS, SNS, EventBridge e Step Functions"}, {"t": 162.2, "label": "Monitoramento, DevOps e Outros Serviços Úteis"}, {"t": 227.0, "label": "Encerramento"}]}, "8": {"duration": 206.9, "chapters": [{"t": 0.0, "label": "Abertura"}, {"t": 6.5, "label": "Os 3 Pilares de Preço AWS e Modelos de Compra do EC2"}, {"t": 63.6, "label": "Ferramentas de Custos: Calculator vs. Budgets vs. Cost Explorer vs. CUR"}, {"t": 110.4, "label": "Faturamento Consolidado (AWS Organizations) e Free Tier"}, {"t": 144.5, "label": "Planos de Suporte AWS e Recursos Técnicos"}, {"t": 198.7, "label": "Encerramento"}]}}; /*VIDEO_META_MARKER*/
 
     function fmtVideoTime(s) {
       s = Math.max(0, Math.round(s));
@@ -3720,6 +4162,41 @@
 
     function onModuleVideoEnded(modId) {
       markModuleVideoWatched(modId);
+    }
+
+
+    function renderScopeSearchResults(q) {
+      const term = (q || '').trim().toLowerCase();
+      const inItems = GUIDE_V12_SCOPE.inScope.filter(([cat, list]) => !term || cat.toLowerCase().includes(term) || list.toLowerCase().includes(term));
+      const outItems = GUIDE_V12_SCOPE.outOfScope.filter(s => !term || s.toLowerCase().includes(term));
+      let out = '';
+      if (inItems.length) {
+        out += inItems.map(([cat, list]) => `
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-success-soft text-xs space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold">${cat}</span>
+              <span class="px-1.5 py-0.5 rounded-full soft-success text-[var(--success)] font-semibold text-[10px]">DENTRO DO ESCOPO</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">${list}</p>
+          </div>`).join('');
+      }
+      if (outItems.length) {
+        out += outItems.map(line => `
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-error-soft text-xs space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-[var(--error)]">Fora do escopo do CLF-C02 v1.2</span>
+              <span class="px-1.5 py-0.5 rounded-full soft-error text-[var(--error)] font-semibold text-[10px]">NÃO CAI</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">${line}</p>
+          </div>`).join('');
+      }
+      if (!out) out = '<div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">Nenhum serviço encontrado no Apêndice A para essa busca.</div>';
+      return out;
+    }
+
+    function updateScopeSearchList() {
+      const el = document.getElementById('scope-search-results');
+      if (el) el.innerHTML = renderScopeSearchResults(state.scopeQuery || '');
     }
 
     function toggleSlideMode() {
